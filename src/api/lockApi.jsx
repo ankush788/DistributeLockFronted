@@ -1,9 +1,11 @@
 /**
  * API client for the Distributed Locking Service backend.
- * Uses Vite proxy (/api -> http://localhost:8080) to avoid CORS issues.
+ * Locally uses Vite proxy (/api -> http://localhost:8080).
+ * In production set VITE_API_BASE_URL=https://your-backend.onrender.com
  */
 
-const BASE_URL = '/api/v1/locks'
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+const BASE_URL = `${API_ORIGIN}/api/v1/locks`
 
 /**
  * Checks if the backend server is reachable via OpenAPI docs endpoint.
@@ -11,7 +13,7 @@ const BASE_URL = '/api/v1/locks'
 export async function checkBackendHealth() {
   const start = performance.now()
   try {
-    const res = await fetch('/v3/api-docs', {
+    const res = await fetch(`${API_ORIGIN}/v3/api-docs`, {
       method: 'GET',
       cache: 'no-store',
       signal: AbortSignal.timeout(3500),

@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { acquireLockStream, checkBackendHealth, fetchActiveLocks, releaseLock, revokeLock } from '../api/lockApi'
+import { acquireLockStream, checkBackendHealth, fetchActiveLocks, releaseLock, revokeLock } from '../api/lockApi.jsx'
 
 const LockContext = createContext(null)
 
